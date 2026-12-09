@@ -1,0 +1,15 @@
+{
+  "case_id": "EXT1",
+  "question_ref": "M02",
+  "case_author": "self | lab_other | external",
+  "written_before_any_run": true,
+  "frozen_at": null,
+  "items": [
+    {"item_id": "i01", "input": {}, "reference_answer_ref": "oracle-vault:EXT1/i01"}
+  ],
+  "naive_baseline_schema": "describe the schema a practitioner would write on a first attempt",
+  "metrics": ["correct_items", "conventions_added", "host_work", "entities_used", "halted"],
+  "outcome_rule": "rule of I-0027 + DEC-02 (conventions_added), written before the run",
+  "variants_for_hacking_check": ["renamed", "reordered", "extra_items"],
+  "out_of_scope_rule": "failure caused only by 32-entity limit -> out_of_scope, not loss"
+}

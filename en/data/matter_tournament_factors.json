@@ -1,0 +1,35 @@
+{
+ "factors": {
+  "case": [
+   "Q-0030_measured_about",
+   "Q-0031a_AVED_closure",
+   "Q-0031b_CMB_independence",
+   "Q-0031c_replaced_assumption",
+   "T-0008a_obs_order",
+   "T-0008b_step_vs_obs",
+   "EXT1_external_case",
+   "EXT2_external_case"
+  ],
+  "baseline": [
+   "sql_null",
+   "sql_flags_fk",
+   "datalog_souffle",
+   "python_dict",
+   "belnap4_impl",
+   "asp_clingo",
+   "owl_reasoner",
+   "adversarial_llm_written"
+  ],
+  "core_encoding": [
+   "direct",
+   "tree",
+   "chain_bits_inplace"
+  ],
+  "case_author": [
+   "self",
+   "lab_other",
+   "external"
+  ]
+ },
+ "cells": 576
+}

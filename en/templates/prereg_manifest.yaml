@@ -1,0 +1,44 @@
+# Experiment preregistration — complete and hash BEFORE the first run.
+experiment_id: EXP-YYYYMMDD-NN
+question_refs: [R01, M02]          # R/M/Q
+phase: P2
+author: ""
+frozen_at: null                   # ISO-8601, set at commit time
+manifest_sha256: null             # computed from this file excluding this field
+
+hypothesis:
+  statement: ""
+  directional_prediction: ""
+  acceptable_interpretations: [gain, tie, loss, out_of_scope]
+  falsifier: ""
+
+design:
+  factors: {}                     # name: [levels]
+  exclusions: []                  # exclusion rules
+  sampling: full_factorial | random | orthogonal_array | latin_hypercube
+  seed: 20261209
+  stages: []                      # S1..S4 with counts of configurations/tasks/repetitions
+
+tasks:
+  set_ref: ""                     # dataset hash
+  held_out_ref: ""                # hash, stored in oracle-vault (Z11)
+
+environment:
+  models: []                      # provider/model@revision
+  tools: []                       # name@version
+  core: "NOVA@5e6eeb9bd3b2f26028be299f1eb59fb1355a8975"
+  sandbox_profile: "no-network, clean-checkout, no-git-history"
+
+metrics:
+  primary: []                     # max 2
+  secondary: []
+thresholds:
+  correctness_min: null
+  non_inferiority_margin_pp: 5    # DEC-05
+  budget_tokens_max: null
+selection_rule_between_stages: ""
+multiple_comparisons: "S1-S3 exploratory only; S4 single primary hypothesis; Holm for secondary"
+stop_rules: []
+reporting:
+  include_failures: true
+  negative_may_hide_section: true

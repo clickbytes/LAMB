@@ -1,3 +1,7 @@
+# LAMB
+
+[Dokumentacja po polsku](pl/README.md) · [English documentation](en/README.md)
+
 LAMB is an alternative language to PYTHON.
 Nobody likes snakes.
 

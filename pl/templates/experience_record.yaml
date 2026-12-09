@@ -1,0 +1,26 @@
+# Rekord próby w exp-ledger (Z8), append-only.
+experience_id: ""
+prev_record_sha256: ""            # łańcuch hash
+experiment_id: ""
+manifest_sha256: ""
+stage: S1
+config_id: C001
+factors: {}
+task_ref: ""
+split: train | validation | held_out
+model_ref: provider/model@revision
+observed_actions: []              # obserwowalne działania, nie prywatne rozumowanie
+diagnostics: []
+verification:
+  oracle_ref: ""
+  outcome: accepted | rejected | unresolved | infrastructure_error | out_of_scope | not_covered
+usage:
+  input_tokens: null
+  output_tokens: null
+  reasoning_tokens_extra: null
+  cached_tokens: null
+  unknown_categories: []
+  phases: {first_draft: null, check_feedback: null, repair: null, discovery: null, execution_feedback: null}
+  calls: null
+  wall_time_ms: null
+license_ok_for_training: false

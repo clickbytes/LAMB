@@ -1,0 +1,37 @@
+{
+ "lamb_full_configs": 46656,
+ "lamb_valid_configs": 23904,
+ "lamb_full_attempts": 2294784,
+ "stages": [
+  {
+   "stage": "S1_screening",
+   "configs": 192,
+   "tasks": 24,
+   "reps": 1,
+   "attempts": 4608
+  },
+  {
+   "stage": "S2_halving",
+   "configs": 48,
+   "tasks": 24,
+   "reps": 2,
+   "attempts": 2304
+  },
+  {
+   "stage": "S3_refine",
+   "configs": 12,
+   "tasks": 32,
+   "reps": 3,
+   "attempts": 1152
+  },
+  {
+   "stage": "S4_confirm_heldout",
+   "configs": 4,
+   "tasks": 32,
+   "reps": 5,
+   "attempts": 640
+  }
+ ],
+ "staged_total": 8704,
+ "matter_cells": 576
+}
