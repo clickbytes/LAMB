@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+title: "LAMB"
+message: "Cite an exact commit; the project has no releases yet."
+type: software
+abstract: >-
+  LAMB is an alternative language to Python.
+authors:
+  - name: "clickbytes"
+repository-code: "https://github.com/clickbytes/LAMB"
+license: CC0-1.0
