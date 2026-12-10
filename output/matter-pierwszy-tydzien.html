@@ -1,0 +1,81 @@
+<div id="matter-week" lang="pl">
+  <h2>MATTER · pierwszy tydzień</h2>
+  <div class="viz-controls">
+    <label class="form-label">Odtworzenie ostatniego eksperymentu
+      <select class="form-select" id="mw-repro">
+        <option value="pending">Do sprawdzenia</option>
+        <option value="blocked">Wystąpiła przeszkoda</option>
+        <option value="ok">Wynik odtworzony</option>
+      </select>
+    </label>
+    <label class="form-label">Porównanie MATTER i SQLite
+      <select class="form-select" id="mw-result" disabled>
+        <option value="pending">Przed porównaniem</option>
+        <option value="tie">Remis</option>
+        <option value="gain">Przewaga MATTER</option>
+        <option value="loss">Przewaga SQLite</option>
+        <option value="invalid">Błąd wykonania lub oceny</option>
+      </select>
+    </label>
+  </div>
+  <div class="path" aria-live="polite">
+    <div><small>Dzień 1</small><strong>Odtwórz ostatni eksperyment MATTER</strong><span>Przeczytaj zasady repozytorium i rekord iteracji. Zapisz commit, polecenie i oczekiwany wynik.</span></div>
+    <div id="mw-fix" hidden><small>↳ Przeszkoda · wróć do dnia 1</small><strong>Usuń pierwszy błąd odtworzenia</strong><span>Zapisz różnicę między wynikiem oczekiwanym i uzyskanym. Sprawdź wersję rdzenia i dane wejściowe, po czym powtórz próbę.</span></div>
+    <div><small>Dzień 2 · po odtworzeniu</small><strong>Ustal, jak oceniacie Q-0030</strong><span>Co miało 21 °C? Przygotuj trzy rekordy: powietrze, obudowa czujnika, obiekt nieokreślony. Zamroź odpowiedzi i regułę liczenia dodatkowych konwencji.</span></div>
+    <div><small>Dni 3–4 · dwie równoległe próby</small><section class="viz-grid"><section><strong>↳ SQLite</strong><span>Zbuduj schemat i zapytanie dla trzech rekordów.</span></section><section><strong>↳ MATTER</strong><span>Zapisz te same rekordy i odczytaj obiekt pomiaru.</span></section></section></div>
+    <div><small>Dzień 5 · po obu próbach</small><strong>Porównaj odpowiedzi według zamrożonej reguły</strong><span>Druga osoba odtwarza tabelę wyników jednym poleceniem. Zapisz wynik dla każdego przypadku i użyte konwencje.</span></div>
+    <div id="mw-next"><small>Kolejna decyzja</small><strong id="mw-action"></strong><span id="mw-detail"></span></div>
+  </div>
+</div>
+<style>
+#matter-week .viz-controls{margin-block:1em}
+#matter-week .path{margin-inline-start:.5em}
+#matter-week .path>div{position:relative;padding:0 0 1em 1.4em;border-inline-start:1px solid var(--border)}
+#matter-week .path>div:last-child{padding-bottom:0}
+#matter-week .path>div::before{content:"";position:absolute;inset-inline-start:-.3em;top:.35em;width:.6em;height:.6em;border-radius:50%;background:var(--muted-foreground)}
+#matter-week .path>div.current::before{background:var(--viz-series-1);outline:2px solid var(--viz-series-1);outline-offset:2px}
+#matter-week .path strong,#matter-week .path span,#matter-week .path small{display:block}
+#matter-week .path strong{font-weight:500}
+#matter-week .path small{color:var(--muted-foreground);font-size:var(--font-size-base)}
+</style>
+<script>
+(() => {
+  const root = document.getElementById('matter-week');
+  const get = id => root.querySelector('#mw-' + id);
+  const repro = get('repro'), result = get('result');
+  const steps = [...root.querySelector('.path').children];
+  const outcomes = {
+    pending: ['Wybierz kolejny krok po pomiarze', 'Możliwe wyniki: remis, przewaga jednej metody lub powtórzenie wadliwej próby.'],
+    tie: ['Zapisz remis i poproś o przypadek od innego autora', 'Sprawdź ten przypadek według tej samej reguły. Autor projektu decyduje, czy kontynuować badanie rdzenia.'],
+    gain: ['Spróbuj odtworzyć przewagę na niezależnym przypadku', 'Inny autor przygotowuje dane i sprawdza, czy dobrze zaprojektowany schemat SQLite nadal wymaga dodatkowej konwencji.'],
+    loss: ['Ustal, gdzie MATTER traci informację lub wymaga dodatkowej pracy', 'Zapisz kontrprzykład. Autor decyduje o zawężeniu hipotezy przed następną próbą.'],
+    invalid: ['Powtórz porównanie po usunięciu błędu', 'Zachowaj ślad nieudanej próby. Jeśli zmienia się reguła oceny, zamroź nową wersję przed powtórką.']
+  };
+  function draw() {
+    result.disabled = repro.value !== 'ok';
+    if (result.disabled) result.value = 'pending';
+    get('fix').hidden = repro.value !== 'blocked';
+    steps.slice(2).forEach(step => { step.hidden = repro.value === 'blocked'; });
+    const active = repro.value === 'blocked' ? 1 : repro.value === 'pending' ? 0 : result.value === 'pending' ? 2 : 5;
+    steps.forEach((step,i) => {
+      step.classList.toggle('current', i === active);
+      if(i === active) step.setAttribute('aria-current','step'); else step.removeAttribute('aria-current');
+    });
+    [get('action').textContent, get('detail').textContent] = outcomes[result.value];
+  }
+  function restore(state) {
+    const saved = state?.modelContent || {};
+    repro.value = ['pending','blocked','ok'].includes(saved.reproduction) ? saved.reproduction : 'pending';
+    result.value = Object.hasOwn(outcomes, saved.comparison) ? saved.comparison : 'pending';
+    draw();
+  }
+  root.addEventListener('change', () => {
+    draw();
+    window.openai?.setWidgetState?.({modelContent:{reproduction:repro.value,comparison:result.value}})?.catch(() => {});
+  });
+  window.addEventListener('openai:set_globals', event => {
+    if(event.detail?.globals && 'widgetState' in event.detail.globals) restore(event.detail.globals.widgetState);
+  });
+  restore(window.openai?.widgetState);
+})();
+</script>

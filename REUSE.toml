@@ -13,3 +13,15 @@ SPDX-License-Identifier = "CC0-1.0"
 # precedence = "override"
 # SPDX-FileCopyrightText = "Authors of the source (year)"
 # SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
+path = ["build.py", "init.py", "research.py", "tools/*.py", "tools/hooks/*", "tests/*.py", ".github/workflows/ci.yml", "pyproject.toml", ".gitattributes", ".gitignore"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 research-boilerplate contributors"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = ["docs/FRAMEWORK.md", "templates/*.md", "tools/readme-template.md", ".github/pull_request_template.md", "analysis/README.md", "data/inputs.tsv", "proofs/README.md", "reviews/README.md", "manuscript/**", "iterations/README.md", "claims/README.md", "questions/README.md", "decisions/README.md", "tasks/README.md", "sources/README.md", "README.md", "decisions/D-0001.md", "build/*.md", "TODO.md", "OPEN_QUESTIONS.md", "VERSIONS.md"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 research-boilerplate contributors"
+SPDX-License-Identifier = "CC-BY-4.0"
