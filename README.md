@@ -3,6 +3,8 @@
 
 [Dokumentacja po polsku](pl/README.md) · [English documentation](en/README.md)
 
+[Jak rozpocząć pracę](pl/START.md) · [Getting started](en/START.md)
+
 LAMB is an alternative language to PYTHON.
 Nobody likes snakes.
 
